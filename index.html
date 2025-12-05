@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style & Grace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fashion-gold': '#d4af37',
+                        'fashion-black': '#1a1a1a',
+                        'fashion-cream': '#f9f9f7',
+                        'fashion-rose': '#eecbcb',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Raleway"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f9f9f7;
+            background-image: linear-gradient(to right, #f0f0f0 1px, transparent 1px), linear-gradient(to bottom, #f0f0f0 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Gold Shimmer Effect */
+        .shimmer-text {
+            background: linear-gradient(to right, #d4af37 0%, #f3e5ab 50%, #d4af37 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        /* Card Styling */
+        .vogue-card {
+            background: white;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1);
+        }
+
+        /* Sparkle Animation */
+        .sparkle {
+            position: absolute;
+            background: #d4af37;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes sparkle-anim {
+            0% { transform: scale(0) rotate(0deg); opacity: 0; }
+            50% { transform: scale(1) rotate(180deg); opacity: 1; }
+            100% { transform: scale(0) rotate(360deg); opacity: 0; }
+        }
+
+        /* Reveal Transitions */
+        .fade-out {
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.8s ease-in-out;
+            pointer-events: none;
+        }
+
+        .reveal-container {
+            display: none;
+            opacity: 0;
+        }
+
+        .reveal-visible {
+            display: block;
+            animation: slideUpFade 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .photo-frame {
+            position: relative;
+        }
+        
+        .photo-frame::after {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border: 1px solid #d4af37;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6 text-fashion-black overflow-hidden relative">
+
+    <!-- Decorative Elements -->
+    <div class="fixed top-0 left-0 w-full h-2 bg-fashion-gold z-50"></div>
+    <div class="fixed bottom-0 left-0 w-full h-2 bg-fashion-gold z-50"></div>
+    
+    <!-- Main Content Container -->
+    <div class="max-w-md w-full relative z-10">
+        
+        <!-- Header -->
+        <div class="text-center mb-10">
+            <h1 class="font-serif text-5xl italic tracking-tighter text-black mb-2">Happy Birthday Komal</h1>
+            <div class="w-16 h-0.5 bg-fashion-gold mx-auto"></div>
+        </div>
+
+        <!-- The Card -->
+        <div class="vogue-card p-10 relative">
+            
+            <!-- Corner Accents -->
+            <div class="absolute top-4 left-4 w-4 h-4 border-t-2 border-l-2 border-fashion-gold"></div>
+            <div class="absolute bottom-4 right-4 w-4 h-4 border-b-2 border-r-2 border-fashion-gold"></div>
+
+            <!-- Riddle Section -->
+            <div id="riddle-box" class="transition-all duration-700">
+                <p class="text-xs font-sans tracking-[0.2em] text-gray-400 text-center uppercase mb-6"></p>
+                
+                <div class="text-center space-y-4 mb-10">
+                    <p class="font-serif text-xl leading-relaxed text-gray-800 italic">
+                        "I shape your mornings with a gentle charm,<br>
+                        Helping your beauty rest in my palm.<br>
+                        Quietly I work, with heat that’s smart…<br>
+                        Guess who styles your day from the start?"
+                    </p>
+                </div>
+
+                <button onclick="reveal()" class="group relative w-full overflow-hidden bg-black text-white py-4 px-8 transition-all duration-300 hover:shadow-2xl">
+                    <span class="absolute inset-0 w-full h-full bg-fashion-gold transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out"></span>
+                    <span class="relative font-sans font-semibold tracking-widest text-sm uppercase group-hover:text-white transition-colors">Open to Reveal</span>
+                </button>
+            </div>
+
+            <!-- Reveal Section (Image) -->
+            <div id="reveal-box" class="reveal-container">
+                <div class="text-center">
+                    <div class="photo-frame relative z-10 bg-white p-2 shadow-lg mb-6">
+                        <!-- Image Source Logic -->
+                        <div class="aspect-[3/4] overflow-hidden bg-gray-100 relative">
+                             <img src="assets/komal-1.jpg" 
+                                 onerror="this.src='https://placehold.co/600x800/f9f9f7/1a1a1a?text=Asset:+komal-1.jpg'" 
+                                 alt="Fashion Reveal" 
+                                 class="w-full h-full object-cover transform hover:scale-105 transition duration-1000">
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-center items-center gap-2 text-fashion-gold">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function reveal() {
+            const riddleBox = document.getElementById('riddle-box');
+            const revealBox = document.getElementById('reveal-box');
+
+            // 1. Create Flash Effect
+            const flash = document.createElement('div');
+            flash.className = 'fixed inset-0 bg-white z-50 pointer-events-none transition-opacity duration-700';
+            flash.style.opacity = '0.8';
+            document.body.appendChild(flash);
+            
+            // Fade out flash
+            requestAnimationFrame(() => {
+                flash.style.opacity = '0';
+                setTimeout(() => flash.remove(), 700);
+            });
+
+            // 2. Hide Riddle
+            riddleBox.style.display = 'none';
+
+            // 3. Show Reveal
+            revealBox.classList.add('reveal-visible');
+
+            // 4. Trigger Gold Sparkles
+            createSparkles();
+        }
+
+        function createSparkles() {
+            for(let i=0; i<40; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.classList.add('sparkle');
+                    
+                    // Random positioning around the screen
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    
+                    sparkle.style.left = x + 'px';
+                    sparkle.style.top = y + 'px';
+                    
+                    const size = Math.random() * 20 + 10;
+                    sparkle.style.width = size + 'px';
+                    sparkle.style.height = size + 'px';
+                    
+                    sparkle.style.animation = `sparkle-anim ${Math.random() * 1 + 0.5}s ease-in-out forwards`;
+                    
+                    document.body.appendChild(sparkle);
+                    
+                    // Cleanup
+                    setTimeout(() => sparkle.remove(), 2000);
+                }, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
